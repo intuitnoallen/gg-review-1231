@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1/3 逛逛视频 补齐送审（4条）</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #111; color: #f5f5f5; }
+  h1 { font-size: 18px; font-weight: 600; margin: 16px 16px 8px; }
+  .hint { margin: 0 16px 16px; color: #aaa; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 16px 24px; max-width: 1200px; }
+  .card { position: relative; border: 0; padding: 0; background: #1c1c1c; border-radius: 10px; overflow: hidden; cursor: pointer; text-align: left; color: inherit; }
+  .card img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+  .badge { position: absolute; top: 8px; left: 8px; z-index: 2; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 999px; background: #dc2626; color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .cap { display: block; padding: 8px; font-size: 12px; line-height: 1.35; color: #ddd; background: #1c1c1c; }
+  .card:hover { outline: 2px solid #f87171; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.86); z-index: 50; align-items: center; justify-content: center; padding: 24px; }
+  .modal.open { display: flex; }
+  .modal-box { max-width: 440px; width: 100%; background: #1c1c1c; border-radius: 12px; overflow: hidden; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; font-size: 14px; border-bottom: 1px solid #333; }
+  .close { background: #333; color: #fff; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  video { display: block; width: 100%; max-height: 78vh; background: #000; }
+  @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<h1>1/3 逛逛视频 补齐送审（本次送审 4 条）</h1>
+<p class="hint">点击任意封面即可播放对应成片。本页只列本次送审的 4 条，与送审正文一致。封面为实拍画面铺满，无背景虚化。fill0103v1</p>
+<p class="hint"><a style="color:#fff" href="cover_overview_fill0103.jpg?v=fill0103v1">封面总览图</a></p>
+<div class="grid">
+<button class="card" data-video="videos/f0103_p1.mp4?v=fill0103v1" data-title="1/3｜补位｜f0103_p1｜粉｜桌面温奶器搭配D-Tank，储奶袋放进解冻"><span class="badge">01</span><img src="covers/f0103_p1_cover.jpg?v=fill0103v1" alt="f0103_p1"><span class="cap">1/3｜补位｜f0103_p1｜粉<br>桌面温奶器搭配D-Tank，储奶袋放进解冻</span></button>
+<button class="card" data-video="videos/f0103_p2.mp4?v=fill0103v1" data-title="1/3｜补位｜f0103_p2｜粉｜桌面温奶器放上D-Tank，旁边备好奶瓶"><span class="badge">02</span><img src="covers/f0103_p2_cover.jpg?v=fill0103v1" alt="f0103_p2"><span class="cap">1/3｜补位｜f0103_p2｜粉<br>桌面温奶器放上D-Tank，旁边备好奶瓶</span></button>
+<button class="card" data-video="videos/f0103_p3.mp4?v=fill0103v1" data-title="1/3｜补位｜f0103_p3｜粉｜桌面D-Tank放在温奶器上，储奶袋放进解冻"><span class="badge">03</span><img src="covers/f0103_p3_cover.jpg?v=fill0103v1" alt="f0103_p3"><span class="cap">1/3｜补位｜f0103_p3｜粉<br>桌面D-Tank放在温奶器上，储奶袋放进解冻</span></button>
+<button class="card" data-video="videos/f0103_p4.mp4?v=fill0103v1" data-title="1/3｜补位｜f0103_p4｜粉｜桌面温奶器旁备好D-Tank，储奶袋放进待加热"><span class="badge">04</span><img src="covers/f0103_p4_cover.jpg?v=fill0103v1" alt="f0103_p4"><span class="cap">1/3｜补位｜f0103_p4｜粉<br>桌面温奶器旁备好D-Tank，储奶袋放进待加热</span></button>
+</div>
+<div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><span id="mtitle"></span><button class="close" id="mclose">关闭</button></div><video id="mvid" controls playsinline></video></div></div>
+<script>
+const modal=document.getElementById("modal"),mvid=document.getElementById("mvid"),mtitle=document.getElementById("mtitle");
+document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>{mtitle.textContent=c.dataset.title;mvid.src=c.dataset.video;modal.classList.add("open");mvid.play().catch(()=>{});}));
+function closeM(){modal.classList.remove("open");mvid.pause();mvid.removeAttribute("src");mvid.load();}
+document.getElementById("mclose").onclick=closeM;
+modal.onclick=e=>{if(e.target===modal)closeM();};
+</script>
+</body>
+</html>
