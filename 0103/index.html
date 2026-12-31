@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1/3 逛逛视频 封面总览（5条）</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #111; color: #f5f5f5; }
+  h1 { font-size: 18px; font-weight: 600; margin: 16px 16px 8px; }
+  .hint { margin: 0 16px 16px; color: #aaa; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 0 16px 24px; max-width: 1200px; }
+  .card { position: relative; border: 0; padding: 0; background: #1c1c1c; border-radius: 10px; overflow: hidden; cursor: pointer; text-align: left; color: inherit; }
+  .card img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+  .badge { position: absolute; top: 8px; left: 8px; z-index: 2; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 999px; background: #dc2626; color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .cap { display: block; padding: 8px; font-size: 12px; line-height: 1.35; color: #ddd; background: #1c1c1c; }
+  .card:hover { outline: 2px solid #f87171; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.86); z-index: 50; align-items: center; justify-content: center; padding: 24px; }
+  .modal.open { display: flex; }
+  .modal-box { max-width: 440px; width: 100%; background: #1c1c1c; border-radius: 12px; overflow: hidden; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; font-size: 14px; border-bottom: 1px solid #333; }
+  .close { background: #333; color: #fff; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  video { display: block; width: 100%; max-height: 78vh; background: #000; }
+  @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<h1>1/3 逛逛视频 封面总览（本次送审 5 条）</h1>
+<p class="hint">点击任意封面即可播放对应成片。本页只列本次送审的 5 条，与送审正文一致。封面已按冉冉 13:12 要求改为画面铺满的旧版样式（无背景虚化）。0103v12</p>
+<div class="grid">
+<button class="card" data-video="https://gg.intuitno.top/0103/videos/03_v1363-20270103_v9.mp4?v=0103v12" data-title="01 · v1363-20270103 [晚上5（白）] 白色温奶器桌边热水奶"><span class="badge">01</span><img src="https://gg.intuitno.top/0103/covers/03_v1363-20270103_v9.jpg?v=0103v12" alt="v1363-20270103" loading="lazy"><span class="cap">v1363-20270103 [晚上5（白）]<br>白色温奶器桌边热水奶</span></button>
+<button class="card" data-video="https://gg.intuitno.top/0103/videos/04_v1388-20270103_v10.mp4?v=0103v12" data-title="02 · v1388-20270103 [粉色补位（粉）] 粉色温奶器桌边无线温奶 实时数显加热"><span class="badge">02</span><img src="covers/02_v1388-20270103_fb.jpg?v=0103v12" alt="v1388-20270103" loading="lazy"><span class="cap">v1388-20270103 [粉色补位（粉）]<br>粉色温奶器桌边无线温奶 实时数显加热</span></button>
+<button class="card" data-video="https://gg.intuitno.top/0103/videos/11_v1394-20270103_v10.mp4?v=0103v12" data-title="03 · v1394-20270103 [粉色补位（粉）] 户外粉色温奶器无线温母乳，手机App同步控温"><span class="badge">03</span><img src="covers/03_v1394-20270103_fb.jpg?v=0103v12" alt="v1394-20270103" loading="lazy"><span class="cap">v1394-20270103 [粉色补位（粉）]<br>户外粉色温奶器无线温母乳，手机App同步控温</span></button>
+<button class="card" data-video="https://gg.intuitno.top/0103/videos/07_v1390-20270103_v10.mp4?v=0103v12" data-title="04 · v1390-20270103 [白色补位（白）] 白色温奶器加热水奶，39度精准控温出门省心"><span class="badge">04</span><img src="covers/04_v1390-20270103_fb.jpg?v=0103v12" alt="v1390-20270103" loading="lazy"><span class="cap">v1390-20270103 [白色补位（白）]<br>白色温奶器加热水奶，39度精准控温出门省心</span></button>
+<button class="card" data-video="https://gg.intuitno.top/0103/videos/08_v1391-20270103_v10.mp4?v=0103v12" data-title="05 · v1391-20270103 [白色补位（白）] 白色温奶器46度温水泡奶，单手操作不烫手"><span class="badge">05</span><img src="covers/05_v1391-20270103_fb.jpg?v=0103v12" alt="v1391-20270103" loading="lazy"><span class="cap">v1391-20270103 [白色补位（白）]<br>白色温奶器46度温水泡奶，单手操作不烫手</span></button></div><video id="mvid" controls playsinline></video></div></div>
+<script>
+const modal=document.getElementById("modal"),mvid=document.getElementById("mvid"),mtitle=document.getElementById("mtitle");
+document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>{mtitle.textContent=c.dataset.title;mvid.src=c.dataset.video;modal.classList.add("open");mvid.play().catch(()=>{});}));
+function closeM(){modal.classList.remove("open");mvid.pause();mvid.removeAttribute("src");mvid.load();}
+document.getElementById("mclose").onclick=closeM;
+modal.onclick=e=>{if(e.target===modal)closeM();};
+</script>
+</body>
+</html>
